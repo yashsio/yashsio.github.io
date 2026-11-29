@@ -69,13 +69,6 @@
         g.rotate(-0.42);
         const band = Math.max(h * 0.3, 170);
 
-        const lg = g.createLinearGradient(0, -band, 0, band);
-        lg.addColorStop(0, "rgba(210, 215, 230, 0)");
-        lg.addColorStop(0.5, "rgba(210, 215, 230, 0.045)");
-        lg.addColorStop(1, "rgba(210, 215, 230, 0)");
-        g.fillStyle = lg;
-        g.fillRect(-big, -band, big * 2, band * 2);
-
         const dots = Math.min(Math.round((w * h) / 1100), 2200);
         for (let i = 0; i < dots; i++) {
             const x = rand(-big * 0.6, big * 0.6);
