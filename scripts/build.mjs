@@ -365,7 +365,7 @@ function inject(html, byDir) {
 
 /* ── Deployable output ─────────────────────────────────────────────────────── */
 
-const STATIC_FILES = ['resume.html', 'styles.css', 'script.js', 'favicon.svg'];
+const STATIC_FILES = ['styles.css', 'script.js', 'favicon.svg'];
 
 function copySite(outDir, indexHtml) {
   const out = resolve(outDir);
