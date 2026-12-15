@@ -1,61 +1,440 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta
-            name="viewport"
-            content="width=device-width, initial-scale=1, viewport-fit=cover"
-        />
-        <meta name="description" content="Yash Sharma." />
-        <meta name="color-scheme" content="dark" />
-        <title>Yash Sharma</title>
-        <link rel="stylesheet" href="styles.css" />
-    </head>
-    <body ontouchstart="">
-        <main>
-            <div id="introduction">
-                <div class="heading">
-                    <h2>Hey, I'm <span class="name">Yash Sharma</span></h2>
-                </div>
+<html lang="en" data-theme="gruvbox-material-dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yash Sharma</title>
+  <meta name="description" content="Personal website">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#1d2021">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (['gruvbox-material-dark', 'solarized-dark', 'solarized-light', 'monochrome'].includes(savedTheme)) {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (_) { /* storage may be disabled */ }
+  </script>
+</head>
+<body data-layout="scrolling">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-                <div class="copy">
-                    <p>
-                        I am a software developer and an AI researcher. I build and design software that's fast, private, and feels great
-                        to use.
-                    </p>
-                    <p>
-                        Currently I am working on lot of cool software projects,
-                        and almost all projects I make are open-source and available on
-                        <a href="https://github.com/yashsio" target="_blank" rel="noopener noreferrer">GitHub</a>.
-                    </p>
-                    <p>
-                        The best way to reach me is
-                        <a href="mailto:contact.untracked799@passinbox.com" target="_blank" rel="noopener noreferrer">email</a>
-                        with
-                        <a href="./public-key.asc" target="_blank" rel="noopener noreferrer">pgp-key</a>.
-                    </p>
-                    <p class="sub">
-                        Feel free to reach out by
-                        <a href="mailto:contact.untracked799@passinbox.com" target="_blank" rel="noopener noreferrer">email</a>
-                        for a resume/CV and further information if you are interested in hiring me.
-                    </p>
-                </div>
+  <!-- ── Tiling-WM style status bar / workspace tags ────────────────────────── -->
+  <header class="topbar" role="banner">
+    <span class="module module-accent">YashS [at] World</span>
+    <!-- Contextual column tabs: a sliding window over the active workspace's
+         columns. The `‹ ›` buttons appear only when the strip overflows. -->
+    <div class="tab-window" data-arrows="false">
+      <button class="tab-slide" type="button" data-tab-dir="-1" aria-label="Slide columns left" disabled>&#8249;</button>
+      <nav class="workspaces" data-workspace-nav="About" aria-label="About columns">
+        <a href="#about"    data-column="1">1 About</a>
+        <a href="#projects" data-column="2">2 Projects</a>
+        <a href="#skills"   data-column="3">3 Skills</a>
+        <a href="#resume"   data-column="4">4 Resume</a>
+        <a href="#contact"  data-column="5">5 Contact</a>
+      </nav>
+      <nav class="workspaces" data-workspace-nav="Blogs" aria-label="Blogs columns" hidden>
+        <!-- content-nav:blogs:start -->
+<a href="#blog-niri" data-column="1">1 Index</a>
+        <!-- content-nav:blogs:end -->
+      </nav>
+      <nav class="workspaces" data-workspace-nav="Docs" aria-label="Docs columns" hidden>
+        <!-- content-nav:docs:start -->
+<a href="#docs-themes" data-column="1">1 Website</a>
+        <!-- content-nav:docs:end -->
+      </nav>
+      <button class="tab-slide" type="button" data-tab-dir="1" aria-label="Slide columns right" disabled>&#8250;</button>
+    </div>
+    <span class="module module-control">
+      <span class="dim">Layout</span>
+      <button
+        id="layout-toggle"
+        class="sharp-button"
+        type="button"
+        aria-pressed="false"
+        aria-label="Switch between scrolling and monocle"
+      >scrolling</button>
+    </span>
+    <span class="module module-control">
+      <button id="keybinds-toggle" class="sharp-button" type="button" aria-label="Show keyboard shortcuts" aria-expanded="false">?</button>
+      <button id="command-toggle" class="sharp-button" type="button" aria-label="Open command palette" aria-expanded="false">Ctrl+K</button>
+    </span>
+    <span class="module module-control">
+      <label class="dim" for="theme-switch">Theme</label>
+      <select id="theme-switch" class="sharp-select" aria-label="Color scheme">
+        <option value="gruvbox-material-dark">Gruvbox Material</option>
+        <option value="solarized-dark">Solarized Dark</option>
+        <option value="solarized-light">Solarized Light</option>
+        <option value="monochrome">Monochrome</option>
+      </select>
+    </span>
+    <span class="module push-right workspace-indicator">
+      <select id="workspace-indicator" class="sharp-select" aria-label="Switch workspace"></select>
+    </span>
+  </header>
 
-                <div class="print">
-                    <h2>References:</h2>
-                    <p><a href="mailto:contact.untracked799@passinbox.com">contact.untracked799@passinbox.com</a></p>
-                    <p><a href="https://github.com/yashsio">https://github.com/yashsio</a></p>
-                </div>
+  <main id="main" class="workspace-stage">
+    <!-- Vertical strip lives on an inner track: #main clips, the track transforms.
+         Clipping on the transformed element itself would clip away workspaces
+         2/3 (they sit below the viewport-sized box) and they would paint blank. -->
+    <div id="workspace-track" class="workspace-track">
+    <!-- Workspace 1 · About me · existing scrolling strip, intentionally untouched -->
+    <div class="shell workspace" id="workspace-1" data-workspace-name="About">
+    <!-- ── 1 · About ───────────────────────────────────────────────────────── -->
+    <section class="pane" id="about" data-column="1" tabindex="-1" aria-labelledby="name">
+      <div class="pane-bar">
+        <span><span class="pane-id">[1]</span> ~/about</span>
+        <span class="dim">cat about</span>
+      </div>
+      <div class="pane-body" tabindex="0" role="region" aria-label="About scrollable content">
+        <p class="prompt"><span class="prompt-sym">$</span> whoami</p>
+        <h1 id="name">Yash Sharma</h1>
+        <p class="tagline"><span class="comment">#</span> Software Developer and AI Researcher</p>
+        <p class="section-intro dim">Hello! and Welcome to my place on the Internet.</p>
+        <p class="bio">
+          I'm Yash. I’m a software developer and AI researcher studying computer science, with a particular interest in data privacy and cybersecurity.
+        </p>
+
+        <dl class="kv">
+          <dt>Handle</dt>   <dd>YashS</dd>
+          <dt>OS</dt>       <dd>NixOS</dd>
+          <dt>WM</dt>       <dd>Umbriel</dd>
+          <dt>Editor</dt>   <dd>Neovim</dd>
+          <dt>Shell</dt>    <dd>Fish</dd>
+        </dl>
+
+        <p class="bio">
+          To know more about me like my Developer experience or My skills or contact information, Just scroll right. Also if you want to read my writings just visit <a href="#workspace=2">Blogs</a> workspace with Shift+2 and for reading my any project's documentation just visit <a href="#workspace=3">Docs</a> workspace with Shift+3.
+        </p>
+
+        <p class="keys" aria-label="Keyboard shortcuts">
+          <kbd>h</kbd>/<kbd>l</kbd> columns ·
+          <kbd>j</kbd>/<kbd>k</kbd> scroll ·
+          <kbd>1</kbd>…<kbd>5</kbd> jump ·
+          <kbd>g</kbd>/<kbd>G</kbd> ends ·
+          <kbd>Shift</kbd>+<kbd>h</kbd>/<kbd>l</kbd> move ·
+          <kbd>r</kbd> width ·
+          <kbd>m</kbd> max ·
+          <kbd>?</kbd> keys ·
+          <kbd>Ctrl</kbd>+<kbd>K</kbd> commands
+        </p>
+      </div>
+    </section>
+
+    <!-- ── 2 · Projects ────────────────────────────────────────────────────── -->
+    <section class="pane" id="projects" data-column="2" tabindex="-1" aria-labelledby="projects-title">
+      <div class="pane-bar">
+        <span><span class="pane-id">[2]</span> ~/projects</span>
+        <span class="dim">ls -l</span>
+      </div>
+      <div class="pane-body" tabindex="0" role="region" aria-label="Projects scrollable content">
+        <h2 id="projects-title">Projects</h2>
+        <p class="section-intro dim">I am working on lot of cool software projects, and almost all projects I make are open-source and available on <a href="https://github.com/yashsio">GitHub</a>.</p>
+
+        <div class="projects">
+          <article class="project">
+            <div class="pane-bar"><span>[P01]</span><span class="dim">RUST</span></div>
+            <div class="project-body">
+              <h3>KERES</h3>
+              <p>Keres is an embedded encrypted storage engine for Rust applications. It also includes a CLI and GUI utilities based on keres library.</p>
+              <ul class="tags"><li>keres</li><li>keres-cli</li><li>keres-desktop</li><li>rust</li><li>Windows (both aarch64 and x64)</li><li>MacOS (both aarch64 and x64)</li><li>Linux (Both aarch64 and x64)</li><li>BSD (Both aarch64 and x64)</li></ul>
+              <p class="links">
+                <span class="todo-link"><a href="https://github.com/keres-rs/keres">Source Code</a></span>
+                <span class="todo-link"><a href="https://github.com/keres-rs/keres/releases">Download</a></span>
+                <span class="todo-link"><a href="https://keres-rs.github.io">Documentation</a></span>
+              </p>
             </div>
-        </main>
+          </article>
 
-        <noscript>
-            <style>
-                main { opacity: 1 !important; visibility: visible !important; }
-            </style>
-        </noscript>
+          <article class="project">
+            <div class="pane-bar"><span>[P02]</span><span class="dim">RUST</span></div>
+            <div class="project-body">
+              <h3>PLFIN</h3>
+              <p>A Secure, Personalised and local first Ledger and Finance Manager.</p>
+              <ul class="tags"><li>PLFIN</li><li>Rust</li><li>Linux (both aarch64 and x64)</li><li>Macos (both aarch64 and x64)</li><li>Windows (both aarch64 and x64)</li></ul>
+              <p class="links">
+                <span class="todo-link"><a href="https://github.com/PLFIN/PLFIN">Source Code</a></span>
+                <span class="todo-link"><a href="https://github.com/PLFIN/PLFIN/releases">Download</a></span>
+                <span class="todo-link"><a href="https://plfin.github.io">Documentation</a></span>
+              </p>
+            </div>
+          </article>
 
-        <canvas id="space"></canvas>
-        <script src="script.js"></script>
-    </body>
+          <article class="project">
+            <div class="pane-bar"><span>[P03]</span><span class="dim">C</span></div>
+            <div class="project-body">
+              <h3>PLUTO</h3>
+              <p>A minimal and suckless window manager for River Wayaland Compositor. (Inspired by DWM)</p>
+              <ul class="tags"><li>Pluto</li><li>C</li><li>Linux (Wayland only)</li></ul>
+              <p class="links">
+                <span class="todo-link"><a href="https://github.com/yashsio/pluto">Source Code</a></span>
+                <span class="todo-link"><a href="https://github.com/yashsio/pluto">Demo</a></span>
+                <span class="todo-link"><a href="https://github.com/yashsio/pluto">Documentation</a></span>
+              </p>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="pane-bar"><span>[P04]</span><span class="dim">C++</span></div>
+            <div class="project-body">
+              <h3>AETHER</h3>
+              <p>A minimal, fast Wayland native image viewer with only bare minimum dependencies required.</p>
+              <ul class="tags"><li>Aether</li><li>C++</li><li>Linux (Wayland only)</li></ul>
+              <p class="links">
+                <span class="todo-link"><a href="https://github.com/yashsio/aether">Source Code</a></span>
+                <span class="todo-link"><a href="https://github.com/yashsio/aether/releases">Download</a></span>
+                <span class="todo-link"><a href="https://yashsio.github.io/aether">Documentation</a></span>
+              </p>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="pane-bar"><span>[P05]</span><span class="dim">C++</span></div>
+            <div class="project-body">
+              <h3>MOZART</h3>
+              <p>A libVLC wrapper music/audio player based on FTXUI for TUI varient and Wayland-native GUI client.</p>
+              <ul class="tags"><li>Mozart</li><li>C++</li><li>Linux</li><li>MacOS</li><li>Wayland</li><li>TUI &amp: GUI</li><li>libVLC</li><li>Music-Player</li></ul>
+              <p class="links">
+                <span class="todo-link"><a href="https://github.com/yashsio/mozart">Source Code</a></span>
+                <span class="todo-link"><a href="https://github.com/yashsio/mozart/releases">Download</a></span>
+                <span class="todo-link"><a href="https://github.com/yashsio/mozart">Documentation</a></span>
+              </p>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="pane-bar"><span>[P06]</span><span class="dim">Javascript</span></div>
+            <div class="project-body">
+              <h3>PERSONAL-WEBSITE</h3>
+              <p>A scrolling Tiling-WM like website in HTML, CSS and vanilla Javascript. (Inspired by Niri Wayland Compositor)</p>
+              <ul class="tags"><li>Website</li><li>HTML</li><li>CSS</li><li>Javascript</li><li>Workspaces</li><li>Tiliing-windows</li><li>Niri</li></ul>
+              <p class="links">
+                <span class="todo-link"><a href="https://github.com/yashsio/yashsio.github.io">Source Code</a></span>
+                <span class="todo-link"><a href="https://yashsio.github.io">Demo</a></span>
+                <span class="todo-link"><a href="#workspace=3">Documentation</a></span>
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 3 · Skills / Tools ──────────────────────────────────────────────── -->
+    <section class="pane" id="skills" data-column="3" tabindex="-1" aria-labelledby="skills-title">
+      <div class="pane-bar">
+        <span><span class="pane-id">[3]</span> ~/skills</span>
+        <span class="dim">cat tools</span>
+      </div>
+      <div class="pane-body" tabindex="0" role="region" aria-label="Skills scrollable content">
+        <h2 id="skills-title">Skills / Tools</h2>
+        <p class="section-intro dim">I am working on lot of cool software projects, and almost all projects I make are open-source and available on <a href="https://github.com/yashsio">GitHub</a>.</p>
+
+        <div class="skills-grid">
+          <section class="skill-group">
+            <h3>Languages</h3>
+            <ul class="tags"><li>C++</li><li>C</li><li>Rust</li><li>Python</li><li>Javascript</li><li>Nix</li><li>Lua</li></ul>
+          </section>
+          <section class="skill-group">
+            <h3>Systems</h3>
+            <ul class="tags"><li>Linux</li><li>Wayland</li><li>System Administration</li><li>Networking</li><li>Process Management</li><li>System Hardening</li></ul>
+          </section>
+          <section class="skill-group">
+            <h3>Tools</h3>
+            <ul class="tags"><li>Docker</li><li>AWS</li><li>KVM</li><li>GIT</li><li>Claude Code</li><li>Opencode</li><li>Ollama</li></ul>
+          </section>
+          <section class="skill-group">
+            <h3>Linux</h3>
+            <ul class="tags"><li>NixOS</li><li>Umbriel</li><li>Fish &amp; Bash</li><li>Neovim</li></ul>
+          </section>
+          <section class="skill-group">
+            <h3>Infrastructure</h3>
+            <ul class="tags"><li>Kubernetes</li><li>Nginix</li><li>Terraform</li><li>Github Actions</li><li>DNS</li></ul>
+          </section>
+          <section class="skill-group">
+            <h3>Currently learning</h3>
+            <ul class="tags"><li>Iced GUI framework</li><li>Theoretical Machine Learning</li></ul>
+          </section>
+        </div>
+
+        <h3 class="subhead">My NixOS config &amp; dotfiles managed by Home-Manager</h3>
+        <p><a href="https://github.com/yashsio/nixos-config">https://github.com/yashsio/nixos-config</a></p>
+      </div>
+    </section>
+
+    <!-- ── 4 · Resume / CV ─────────────────────────────────────────────────── -->
+    <section class="pane" id="resume" data-column="4" tabindex="-1" aria-labelledby="resume-title">
+      <div class="pane-bar">
+        <span><span class="pane-id">[4]</span> ~/resume</span>
+        <span class="dim">cat resume.md</span>
+      </div>
+      <div class="pane-body" tabindex="0" role="region" aria-label="Resume scrollable content">
+        <h2 id="resume-title">Resume / CV</h2>
+        <p>I am open for offers, and I am actively looking for the right opportunity. I'm experienced with software development and have hands on experience with development, deployment, system design and architecture, debugging and project management, I have also shipped some good software (Most of them are open source and available on my <a href="https://github.com/yashsio">GitHub</a>).</p>
+        <p class="section-intro dim">Feel free to reach out by <a href="mailto:connect.yashs@proton.me">Email</a> for a resume/CV and further information if you are interested in hiring me.</p> 
+      </div>
+    </section>
+
+    <!-- ── 5 · Contact ─────────────────────────────────────────────────────── -->
+    <section class="pane" id="contact" data-column="5" tabindex="-1" aria-labelledby="contact-title">
+      <div class="pane-bar">
+        <span><span class="pane-id">[5]</span> ~/contact</span>
+        <span class="dim">echo hi</span>
+      </div>
+      <div class="pane-body" tabindex="0" role="region" aria-label="Contact scrollable content">
+        <h2 id="contact-title">Contact</h2>
+        <p>Want to talk? Ask a question? Discuss something? Call me a nerd personally? Awesome. Feel free to reach out through any of the following channels:</p>
+ 
+        <ul class="contact-list">
+          <li><span class="k">Email</span>   <span class="v todo"><a href="mailto:connect.yashs@proton.me">connect.yashs@proton.me</a></span></li>
+          <li><span class="k">GitHub</span>  <span class="v todo"><a href="https://github.com/yashsio">https://github.com/yashsio</a></span></li>
+          <li><span class="k">Matrix</span>  <span class="v todo"><a href="https://matrix.to/#/@yashs:matrix.org">@yashs:matrix.org</a></span></li>
+          <li><span class="k">Website</span> <span class="v todo"><a href="https://yashsio.github.io">https://yashsio.github.io</a></span></li>
+        </ul>
+        <p class="links">
+          <span class="todo-link"><a href="./public-key.asc">Get PGP-Key</a></span>
+        </p>
+      </div>
+    </section>
+    </div>
+
+    <!-- Workspace 2 · Blogs · generated from content/blogs/*.md, newest first -->
+    <div class="shell workspace" id="workspace-2" data-workspace-name="Blogs" hidden>
+    <!-- content-workspace:blogs:start -->
+<article class="pane" id="blog-niri" tabindex="-1" aria-labelledby="blog-niri-title">
+<div class="pane-bar"><span><span class="pane-id">[1]</span> blogs/01-index.md</span><span class="dim">[DUMMY]</span></div>
+<div class="pane-body" tabindex="0" role="region" aria-label="I hate to write blogs. scrollable content">
+<p class="tagline"><span class="todo">[DUMMY]</span> I hate to write blogs.</p>
+<h2 id="blog-niri-title">I hate to write blogs.</h2>
+<p>Dummy article. Will write something later.</p>
+<ul class="tags"><li>niri</li><li>scrolling</li><li>monocle</li><li>sharp</li></ul>
+<p class="keys"><kbd>h</kbd>/<kbd>l</kbd> columns · <kbd>m</kbd> maximize in scrolling · <kbd>Shift</kbd>+<kbd>1</kbd> workspace</p>
+</div>
+</article>
+    <!-- content-workspace:blogs:end -->
+    </div>
+
+    <!-- Workspace 3 · Documentation · generated from content/docs/*.md, newest first -->
+    <div class="shell workspace" id="workspace-3" data-workspace-name="Docs" hidden>
+    <!-- content-workspace:docs:start -->
+<section class="pane" id="docs-themes" tabindex="-1" aria-labelledby="docs-themes-title">
+<div class="pane-bar"><span><span class="pane-id">[1]</span> docs/01-index.md</span><span class="dim">2026-12-12</span></div>
+<div class="pane-body" tabindex="0" role="region" aria-label="Website Documentation scrollable content">
+<h2 id="docs-themes-title">Website Documentation</h2>
+<h3>Contents</h3>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#usage">Usage</a></li>
+</ul>
+<h3>Overview</h3>
+<p>This website is made by inspiration from Niri Wayland compositor's experience. And below is the Documentation for understanding it.</p>
+<p>Every action has a dedicated keybind but same can be done by mouse too, so its a hybrid site use it as per your liking.</p>
+<h3>Usage</h3>
+<p>Use these keybinds to navigate on site.</p>
+<table class="keys-table">
+<thead><tr><th scope="col">key</th><th scope="col">action</th></tr></thead>
+<tbody>
+<tr><td><kbd>h</kbd> / <kbd>l</kbd></td><td>focus left / right</td></tr>
+<tr><td><kbd>j</kbd> / <kbd>k</kbd></td><td>scroll focused pane</td></tr>
+<tr><td><kbd>1</kbd>…<kbd>5</kbd></td><td>jump within workspace</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>1</kbd>…<kbd>5</kbd></td><td>switch workspace</td></tr>
+<tr><td><kbd>g</kbd> / <kbd>G</kbd></td><td>first / last column</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>command palette</td></tr>
+<tr><td><kbd>?</kbd></td><td>keyboard sheet</td></tr>
+</tbody>
+</table>
+<p>If you want to know the keybinds in realtime just press <code>?</code> key for a help overlay.</p>
+<p>There is also a command palette which can be opened by pressing Ctrl+k.</p>
+<dl class="kv">
+  <dt>scrolling</dt><dd>Niri vertical workspace strip; horizontal sharp columns; infinite-style scrolling; `gaps`; `1/3` · `1/2` · `2/3`; `m`; `r`.</dd>
+  <dt>monocle</dt><dd>One sharp full pane; `h/l`, `1`–`5`, `g/G`; per-workspace restoration.</dd>
+  <dt>workspaces</dt><dd>1 about · 2 blogs · 3 docs; `Shift+1`…`Shift+5`; direction-aware `workspace-switch`.</dd>
+</dl>
+<p>Canonical Solarized shades may need contrast adjustment if strict WCAG AA is required.</p>
+<ul class="tags"><li>gruvbox-material-dark</li><li>solarized-dark</li><li>solarized-light</li><li>monochrome</li><li>scrolling</li><li>monocle</li><li>wm-style-website</li></ul>
+</div>
+</section>
+    <!-- content-workspace:docs:end -->
+    </div>
+    </div>
+  </main>
+
+  <!-- Sharp keyboard discoverability + command palette; no rounded corners -->
+  <dialog id="keybinds-dialog" class="sharp-dialog keybinds-dialog" aria-labelledby="keybinds-title">
+    <div class="dialog-bar">
+      <span><span class="pane-id">[?]</span> keyboard</span>
+      <button id="keybinds-close" class="sharp-button" type="button">close</button>
+    </div>
+    <div class="dialog-body">
+      <h2 id="keybinds-title">keyboard</h2>
+      <table class="keys-table">
+        <thead><tr><th scope="col">key</th><th scope="col">action</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>h</kbd> / <kbd>l</kbd> or <kbd>←</kbd> / <kbd>→</kbd></td><td>focus left / right</td></tr>
+          <tr><td><kbd>j</kbd> / <kbd>k</kbd></td><td>scroll focused pane</td></tr>
+          <tr><td><kbd>1</kbd>…<kbd>5</kbd></td><td>jump to column</td></tr>
+          <tr><td><kbd>g</kbd> / <kbd>G</kbd></td><td>first / last column</td></tr>
+          <tr><td><kbd>Shift</kbd>+<kbd>h</kbd> / <kbd>Shift</kbd>+<kbd>l</kbd></td><td>move column left / right</td></tr>
+          <tr><td><kbd>Shift</kbd>+<kbd>←</kbd> / <kbd>Shift</kbd>+<kbd>→</kbd></td><td>move column left / right</td></tr>
+          <tr><td><kbd>Shift</kbd>+<kbd>1</kbd>…<kbd>5</kbd></td><td>switch workspace</td></tr>
+          <tr><td><kbd>r</kbd></td><td>cycle column widths · scrolling only</td></tr>
+          <tr><td><kbd>m</kbd></td><td>maximize / restore · scrolling only</td></tr>
+          <tr><td><kbd>w</kbd></td><td>workspace-switch animation</td></tr>
+          <tr><td><kbd>?</kbd></td><td>toggle this keyboard sheet</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>command palette</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>close dialog</td></tr>
+        </tbody>
+      </table>
+      <p class="dialog-note dim">Shortcuts pause while typing in form fields. Layout + theme restore pane focus.</p>
+    </div>
+  </dialog>
+
+  <dialog id="command-palette" class="sharp-dialog command-palette" aria-labelledby="command-palette-title">
+    <div class="dialog-bar">
+      <span><span class="pane-id">[K]</span> commands</span>
+      <button id="command-close" class="sharp-button" type="button">close</button>
+    </div>
+    <div class="dialog-body">
+      <h2 id="command-palette-title">command palette</h2>
+      <label class="sr-only" for="command-input">Search commands</label>
+      <input
+        id="command-input"
+        class="command-input"
+        type="text"
+        role="combobox"
+        aria-controls="command-results"
+        aria-autocomplete="list"
+        aria-expanded="true"
+        aria-activedescendant=""
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="type a command…"
+      >
+      <ul id="command-results" class="command-results" role="listbox"></ul>
+      <p class="dialog-note dim"><kbd>↑</kbd>/<kbd>↓</kbd> select · <kbd>Enter</kbd> run · <kbd>Esc</kbd> close</p>
+    </div>
+  </dialog>
+
+  <span id="app-status" class="sr-only" aria-live="polite" aria-atomic="true"></span>
+
+  <footer class="statusbar" role="contentinfo">
+    <a href="https://github.com/yashsio">
+      <span class="module module-accent">GITHUB</span>
+    </a>
+    <a href="mailto:connect.yashs@proton.me">
+      <span class="module">EMAIL: connect.yashs [at] proton.me</span>
+    </a>
+    <a href="https://matrix.to/#/@yashs:matrix.org">
+      <span class="module">MATRIX: @yashs:matrix.org</span>
+    </a>
+    
+    <span class="module">ARXIV: @yashs</span>
+
+    <span class="module push-right dim">© <span id="year">2026</span>Yash Sharma</span>
+    <span class="module">Content: <a href="LICENSES/CC-BY-NC-SA-4.0.txt">CC-BY-NC-SA-4.0</a>, <a href="https://github.com/yashsio/yashsio.github.io">Source Code</a>: <a href="LICENSES/AGPL-3.0-only.txt">AGPL-3.0-only</a></span>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
 </html>

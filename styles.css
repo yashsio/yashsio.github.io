@@ -1,207 +1,1003 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Sharp Linux portfolio
+   Gruvbox Material Dark + Solarized Dark/Light · Iosevka Nerd Font
+   Niri scrollable-tiling + monocle · sharp spring animations
+   Hard rules: border-radius: 0 everywhere. No shadows. No blur. No rounding.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+/* ── Embedded font (subset; OFL-1.1 + Nerd Fonts; see fonts/) ─────────────── */
+@font-face {
+  font-family: "Iosevka Nerd Font Web";
+  src: url("fonts/iosevka-nerd-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Iosevka Nerd Font Web";
+  src: url("fonts/iosevka-nerd-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Themes · sharp Gruvbox Material, Solarized, Monochrome; zero rounding ──── */
 :root {
-    color-scheme: dark;
-    --background: #000000;
-    --accent: #e9e9e9;
-    --body: #a2a2a2;
-    --sub: #6e6e6e;
-    --highlight: #222222;
-    --ring: #e9e9e9;
+  /* shared type + metrics */
+  --font-mono:
+    "Iosevka Nerd Font Web",
+    "Iosevka Nerd Font",
+    "Iosevka Nerd Font Mono",
+    "Iosevka",
+    ui-monospace,
+    "Cascadia Code",
+    "Fira Code",
+    monospace;
+  --measure: 78ch;
+  --bw: 1px;        /* inner border width           */
+  --bw-strong: 2px; /* pane border width (yours!)   */
 
-    color: var(--body);
-    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    font-weight: 400;
-    line-height: 1.35;
-    letter-spacing: 0;
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  /* Niri scrollable-tiling spacing: `gaps`, sharp border; web inner/outer aliases */
+  --gap: 10px;
+  --gap-in: var(--gap);
+  --gap-out: var(--gap);
+
+  /* hard stop */
+  --round: 0;
 }
 
-@media print {
-    :root {
-        --background: #ffffff;
-        --accent: #000000;
-        --body: #000000;
-        --sub: #4f4f4f;
-        --highlight: #e0e0e0;
-    }
+/* Default: Gruvbox Material Dark (hard); accent = theme green */
+[data-theme="gruvbox-material-dark"] {
+  color-scheme: dark;
+
+  --bg0:   #1d2021;   /* hard dark background                         */
+  --bg1:   #282828;   /* panel                                        */
+  --bg2:   #32302f;   /* inset / title bar                            */
+  --bg3:   #45403d;   /* raised                                       */
+  --bg4:   #5a524c;
+
+  --fg0:   #d4be98;   /* foreground                                   */
+  --fg1:   #d4be98;
+
+  --grey0: #7c6f64;   /* comments / borders                           */
+  --grey1: #928374;   /* muted                                        */
+  --grey2: #a89984;   /* dim text                                     */
+
+  /* accents (Gruvbox Material) */
+  --red:    #ea6962;
+  --orange: #e78a4e;
+  --yellow: #d8a657;
+  --green:  #a9b665;  /* active-border accent                         */
+  --aqua:   #89b482;
+  --blue:   #7daea3;
+  --purple: #d3869b;
+
+  /* roles */
+  --accent:   var(--green);
+  --accent-2: var(--orange);
+  --accent-3: var(--yellow);
+  --text:     var(--fg0);
+  --text-dim: var(--grey2);
+  --muted:    var(--grey1);
+  --comment:  var(--grey0);
+  --border:   var(--grey0);
+  --panel:    var(--bg1);
+  --panel-2:  var(--bg2);
 }
 
-* {
-    -webkit-tap-highlight-color: transparent;
-    box-sizing: border-box;
+/* Solarized Dark · official Solarized palette, sharp frames */
+[data-theme="solarized-dark"] {
+  color-scheme: dark;
+
+  /* Solarized base03/02 + base00/0/1 + base02; sharp panels */
+  --bg0:   #002b36;   /* base03 background                            */
+  --bg1:   #073642;   /* base02 panel                                 */
+  --bg2:   #002b36;   /* inset / title bar                            */
+  --bg3:   #073642;
+  --bg4:   #586e75;
+
+  --fg0:   #839496;   /* base0 foreground                             */
+  --fg1:   #93a1a1;   /* base1 emphasized                             */
+
+  --grey0: #586e75;   /* base01                                       */
+  --grey1: #657b83;   /* base00                                       */
+  --grey2: #93a1a1;   /* base1                                        */
+
+  /* official Solarized accents */
+  --red:    #dc322f;
+  --orange: #cb4b16;
+  --yellow: #b58900;
+  --green:  #859900;
+  --aqua:   #2aa198;   /* cyan                                         */
+  --blue:   #268bd2;
+  --purple: #6c71c4;   /* violet                                       */
+  --magenta:#d33682;
+
+  /* roles */
+  --accent:   var(--blue);
+  --accent-2: var(--orange);
+  --accent-3: var(--yellow);
+  --text:     var(--fg0);
+  --text-dim: var(--fg1);
+  --muted:    var(--grey2);
+  --comment:  var(--grey0);
+  --border:   var(--grey0);
+  --panel:    var(--bg1);
+  --panel-2:  var(--bg2);
 }
 
-*::-webkit-scrollbar {
-    display: none;
+/* Solarized Light · official Solarized palette, sharp frames */
+[data-theme="solarized-light"] {
+  color-scheme: light;
+
+  /* Solarized base3/2 + base00/1 + base1; sharp panels */
+  --bg0:   #fdf6e3;   /* base3 background                             */
+  --bg1:   #eee8d5;   /* base2 panel                                  */
+  --bg2:   #fdf6e3;   /* inset / title bar                            */
+  --bg3:   #eee8d5;
+  --bg4:   #93a1a1;
+
+  --fg0:   #657b83;   /* base00 foreground                            */
+  --fg1:   #586e75;   /* base01 emphasized                            */
+
+  --grey0: #93a1a1;   /* base1                                        */
+  --grey1: #839496;   /* base0                                        */
+  --grey2: #586e75;   /* base01                                       */
+
+  /* official Solarized accents */
+  --red:    #dc322f;
+  --orange: #cb4b16;
+  --yellow: #b58900;
+  --green:  #859900;
+  --aqua:   #2aa198;   /* cyan                                         */
+  --blue:   #268bd2;
+  --purple: #6c71c4;   /* violet                                       */
+  --magenta:#d33682;
+
+  /* roles */
+  --accent:   var(--blue);
+  --accent-2: var(--orange);
+  --accent-3: var(--yellow);
+  --text:     var(--fg0);
+  --text-dim: var(--fg1);
+  --muted:    var(--grey2);
+  --comment:  var(--grey2);
+  --border:   var(--grey0);
+  --panel:    var(--bg1);
+  --panel-2:  var(--bg2);
 }
 
-::selection {
-    background-color: var(--highlight);
+/* Monochrome · black background, white foreground, grayscale accents */
+[data-theme="monochrome"] {
+  color-scheme: dark;
+
+  --bg0:   #000000;   /* true black background                         */
+  --bg1:   #0d0d0d;   /* panel                                         */
+  --bg2:   #141414;   /* inset / title bar                             */
+  --bg3:   #1f1f1f;   /* raised                                        */
+  --bg4:   #2e2e2e;
+
+  --fg0:   #ffffff;   /* foreground                                    */
+  --fg1:   #f0f0f0;
+
+  --grey0: #7a7a7a;   /* comments / borders                            */
+  --grey1: #a0a0a0;   /* muted                                         */
+  --grey2: #d0d0d0;   /* dim text                                      */
+
+  /* grayscale accents: monochrome has no hue */
+  --red:    #ffffff;
+  --orange: #e6e6e6;
+  --yellow: #cccccc;
+  --green:  #ffffff;  /* active-border accent                          */
+  --aqua:   #d9d9d9;
+  --blue:   #bfbfbf;
+  --purple: #a6a6a6;
+  --magenta:#f2f2f2;
+
+  /* roles */
+  --accent:   var(--green);
+  --accent-2: var(--orange);
+  --accent-3: var(--yellow);
+  --text:     var(--fg0);
+  --text-dim: var(--grey2);
+  --muted:    var(--grey1);
+  --comment:  var(--grey0);
+  --border:   var(--grey0);
+  --panel:    var(--bg1);
+  --panel-2:  var(--bg2);
+}
+
+/* ── Reset · sharp everything ──────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  border-radius: 0;
 }
 
 html {
-    background-color: #000000;
-    transition: background-color 0.3s ease;
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-}
-
-html,
-body {
-    margin: 0;
-    -webkit-tap-highlight-color: transparent;
+  background: var(--bg0);
+  color: var(--text);
+  scroll-behavior: auto;
+  scrollbar-color: var(--grey0) var(--bg0);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    justify-content: center;
-    --pad: 20px;
-    --pad-y: max(var(--pad), env(safe-area-inset-top), env(safe-area-inset-bottom));
-    --pad-x: max(var(--pad), env(safe-area-inset-left), env(safe-area-inset-right));
-    padding: var(--pad-y) var(--pad-x);
+  margin: 0;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--bg0);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: clamp(14px, 0.35vw + 12.5px, 17px);
+  line-height: 1.55;
+  font-variant-ligatures: none;   /* sharp terminal text */
+  text-rendering: optimizeLegibility;
+  display: flex;
+  flex-direction: column;
 }
 
-:focus-visible {
-    outline: 2px var(--ring) solid;
-    outline-offset: 3px;
-    border-radius: 4px;
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
 }
 
-h2 {
-    color: var(--accent);
-    font-size: 20px;
-    font-weight: 600;
-    margin: 12px 0;
-    letter-spacing: -0.5px;
-    text-wrap: balance;
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--panel-2);
+  border: var(--bw) solid var(--border);
+  border-radius: 0;
 }
 
-p {
-    font-size: 16px;
-    margin: 0 0 14px;
+button { cursor: pointer; }
+
+pre, code, kbd, samp {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+}
+.code-block {
+  display: block;
+  margin: .75rem 0;
+  padding: .65rem .75rem;
+  border: var(--bw) solid var(--border);
+  border-radius: 0;
+  background: var(--panel-2);
+  color: var(--text-dim);
+  overflow-x: auto;
+  white-space: pre;
 }
 
-p:last-child {
-    margin-bottom: 0;
-}
+::selection { background: var(--accent); color: var(--bg0); }
 
-p.sub {
-    color: var(--sub);
-    font-size: 14px;
-    margin-top: 18px;
-}
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--bg0); }
+::-webkit-scrollbar-thumb { background: var(--grey0); border: 2px solid var(--bg0); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
+/* ── Links ─────────────────────────────────────────────────────────────────── */
 a {
-    color: inherit;
-    text-underline-offset: 2px;
-    text-decoration-thickness: 1px;
-    transition: text-underline-offset 0.15s ease, color 0.15s ease;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover {
+  background: var(--accent);
+  color: var(--bg0);
+  text-decoration: none;
+}
+.pane a:hover { background: var(--accent); }
+a:hover .module {
+  color: var(--bg0);
+}
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: var(--bw-strong) solid var(--accent-2);
+  outline-offset: 1px;
 }
 
-@media (hover: hover) {
-    a:hover {
-        text-underline-offset: 3px;
-        color: var(--accent);
-    }
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--bg0);
+  padding: .5rem .75rem;
+  text-decoration: none;
+}
+.skip-link:focus { left: 0; }
+
+/* ── Top status bar + workspace tags (tiling-WM) ───────────────────────────── */
+.topbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  background: var(--bg0);
+  border-bottom: var(--bw-strong) solid var(--accent);
 }
 
-main {
-    max-width: 500px;
+.module {
+  display: inline-flex;
+  align-items: center;
+  padding: .4rem .75rem;
+  border-right: var(--bw) solid var(--border);
+  color: var(--text-dim);
+  white-space: nowrap;
+  flex: 0 0 auto; /* only the tab strip may shrink */
+}
+.module-accent { background: var(--accent); color: var(--bg0); }
+.push-right { margin-left: auto; }
+.dim { color: var(--text-dim); }
+
+/* Workspace switcher: the `[n/3] name` indicator is also a sharp select, so
+   mouse users can jump workspaces without the keyboard or palette. */
+.workspace-indicator {
+  padding: 0 .5rem;
+  color: var(--text);
+}
+.workspace-indicator .sharp-select { max-width: none; }
+
+/* Sharp controls in topbar: layout + color scheme, no pills, no rounded selects */
+.module-control {
+  gap: .5rem;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.sharp-button,
+.sharp-select {
+  appearance: none;
+  border: var(--bw) solid var(--border);
+  border-radius: 0;
+  background: var(--panel-2);
+  color: var(--text);
+  padding: .25rem .45rem;
+  min-height: 1.85rem;
+  max-width: 11.5rem;
+}
+.sharp-button { cursor: pointer; color: var(--accent); }
+.sharp-button[aria-pressed="true"] { background: var(--accent); color: var(--bg0); }
+.sharp-button:hover,
+.sharp-select:hover { border-color: var(--accent); }
+.sharp-button:focus-visible,
+.sharp-select:focus-visible { outline: var(--bw-strong) solid var(--accent-2); outline-offset: 1px; }
+
+/* Tab window: the strip plus its sharp slide controls. The wrapper is the flex
+   item so the strip can shrink without wrapping the topbar. The `‹ ›` controls
+   are in flow (not overlays) and only render when the strip actually overflows,
+   so they never cover a tab label. */
+.tab-window {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  align-items: stretch;
+  border-left: var(--bw) solid var(--border);
+}
+.tab-slide {
+  display: none;
+  flex: 0 0 auto;
+  width: 1.2rem;
+  appearance: none;
+  border: 0;
+  border-right: var(--bw) solid var(--border);
+  background: var(--panel-2);
+  color: var(--text-dim);
+  padding: 0;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+.tab-window[data-arrows="true"] .tab-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tab-slide[data-tab-dir="-1"] { border-right: var(--bw) solid var(--border); }
+.tab-slide[data-tab-dir="1"] { border-right: 0; border-left: var(--bw) solid var(--border); }
+.tab-slide:hover:not(:disabled) { background: var(--accent); color: var(--bg0); }
+.tab-slide:focus-visible { outline: var(--bw-strong) solid var(--accent-2); outline-offset: -2px; }
+.tab-slide:disabled { background: var(--bg0); color: var(--muted); cursor: default; }
+
+/* Column tabs: a horizontal sliding window. The strip never wraps; it shrinks
+   and scrolls instead, so the topbar keeps one stable height on desktop. The
+   active tab is brought into view by JS (`scrollActiveNavIntoView`). */
+.workspaces {
+  display: flex;
+  flex-wrap: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;      /* sharp: no chrome */
+  overscroll-behavior-x: contain;
+}
+.workspaces::-webkit-scrollbar { display: none; }
+.workspaces[hidden] { display: none; }
+.workspaces a {
+  flex: 0 0 auto;
+  display: block;
+  padding: .4rem .7rem;
+  border-right: var(--bw) solid var(--border);
+  color: var(--text-dim);
+  text-decoration: none;
+  white-space: nowrap;
+  /* sharp hover invert; Niri focus movement is springed by JS */
+}
+.workspaces a:hover,
+.workspaces a[aria-current="true"] {
+  background: var(--accent);
+  color: var(--bg0);
+}
+
+/* ── Page shell · Niri scrollable tiling strip ─────────────────────────────── */
+/* Sharp scrolling layout: columns preserve width; nothing shrinks to fit.    */
+.workspace-stage {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  /* Clip the viewport here, NOT on the transformed track. If this element is
+     both the clip box and the translated strip, workspaces 2/3 (which live
+     below this box) are clipped away in local space and paint blank. */
+  overflow: hidden;
+}
+
+/* The moving part: taller-than-viewport strip of full-height workspaces.
+   Niri `workspace_gap`: view height * 0.1 */
+.workspace-track {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  row-gap: 10vh;
+  will-change: transform;
+}
+/* Niri `workspaces_render_geo`: full-height workspaces in a vertical strip. */
+.workspace-track > .shell {
+  flex: 0 0 100%;
+  flex-grow: 0;
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.shell[hidden] { display: none; }
+.shell {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: var(--gap-out);
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: var(--gap-in);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--gap-out);
+  scrollbar-gutter: stable;
+}
+
+/* ── Panes (sharp Niri windows / columns) ──────────────────────────────────── */
+.pane {
+  --pane-accent: var(--accent);
+  --column-proportion: .5;       /* Niri default-column-width proportion .5   */
+  flex: 0 0 calc(var(--column-proportion) * 100vw);
+  flex-basis: calc(var(--column-proportion) * 100vw);
+  width: auto;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  border: var(--bw-strong) solid var(--border);
+  background: var(--panel);
+  margin: 0;
+  scroll-margin-inline-start: var(--gap-out);
+  display: flex;
+  flex-direction: column;
+  animation: niri-window-open var(--niri-window-open-duration, 150ms)
+    var(--niri-window-open-curve, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+/* Distinct sharp states: hover/focus preview vs current active window. */
+.pane:hover,
+.pane:focus-within { border-color: var(--accent-2); }
+.pane.is-focused { border-color: var(--accent); } /* active wins when also hovered */
+/* Pane already shows focus with its sharp border; don't add a second frame. */
+.pane:focus-visible { outline: none; }
+.pane:hover .pane-bar,
+.pane:focus-within .pane-bar { border-color: var(--accent-2); }
+.pane.is-focused .pane-bar { border-color: var(--accent); }
+.pane.is-maximized { flex-basis: calc(100vw - var(--gap-out) * 2); }
+
+/* Niri preset-column-widths; per-column proportion driven by `r`. */
+.pane[data-column-width="1/3"] { --column-proportion: .33333; }
+.pane[data-column-width="1/2"] { --column-proportion: .5; }
+.pane[data-column-width="2/3"] { --column-proportion: .66667; }
+
+#about,
+#projects,
+#skills,
+#resume,
+#contact {
+  --pane-accent: var(--orange);
+}
+
+.pane-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .35rem .75rem;
+  border-bottom: var(--bw) solid var(--border);
+  background: var(--panel-2);
+  color: var(--text-dim);
+  font-size: .85em;
+  flex-shrink: 0;
+}
+.pane-id { color: var(--pane-accent, var(--accent)); }
+.pane-body {
+  padding: 1rem;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+.pane-body:focus-visible { outline: none; } /* pane + focus-within frame is the sharp indicator */
+
+/* ── Niri animation keyframes · sharp, no rounding ─────────────────────────── */
+@keyframes niri-window-open {
+  from { opacity: 0; transform: translateX(18px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+/* `workspace-switch` keyframes are generated from Niri's spring in JS. */
+/* ── Type ──────────────────────────────────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: var(--font-mono);
+  line-height: 1.15;
+  letter-spacing: 0;
+  margin: 0 0 .75rem;
+}
+h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin-top: .5rem; }
+h2 { font-size: 1.2rem; }
+h2::before { content: ":: "; color: var(--pane-accent, var(--accent)); }
+h3 { font-size: 1rem; }
+h3.subhead { margin-top: 1.5rem; color: var(--text-dim); }
+h3.subhead::before { content: ""; }
+
+.tagline { color: var(--text-dim); margin: 0 0 1rem; }
+.comment { color: var(--text-dim); }
+.bio { max-width: 62ch; }
+.section-intro { margin-top: -.25rem; }
+p { margin: 0 0 1rem; }
+
+.prompt { color: var(--text-dim); margin: 0; }
+.prompt-sym { color: var(--accent); }
+
+kbd {
+  display: inline-block;
+  border: var(--bw) solid var(--border);
+  background: var(--panel-2);
+  color: var(--accent);
+  padding: 0 .35rem;
+  font-size: .85em;
+}
+.keys { color: var(--text-dim); margin-top: 1.25rem; font-size: .9em; }
+
+/* ── Key/value lists ───────────────────────────────────────────────────────── */
+.kv {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  border-top: var(--bw) solid var(--border);
+  border-left: var(--bw) solid var(--border);
+  margin: 1rem 0;
+}
+.kv dt, .kv dd {
+  padding: .35rem .6rem;
+  border-right: var(--bw) solid var(--border);
+  border-bottom: var(--bw) solid var(--border);
+  margin: 0;
+}
+.kv dt { background: var(--panel-2); color: var(--text-dim); }
+.kv dd { color: var(--text); }
+
+/* ── Tags (sharp, bracketed, NOT pills) ────────────────────────────────────── */
+.tags {
+  list-style: none;
+  padding: 0;
+  margin: .5rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.tags li {
+  border: var(--bw) solid var(--border);
+  background: var(--panel-2);
+  color: var(--text-dim);
+  padding: .1rem .45rem;
+  font-size: .88em;
+}
+.tags li::before { content: "["; color: var(--pane-accent, var(--accent)); }
+.tags li::after  { content: "]"; color: var(--pane-accent, var(--accent)); }
+
+/* ── Projects ──────────────────────────────────────────────────────────────── */
+.projects { display: grid; gap: 1rem; margin-top: 1rem; }
+.project { border: var(--bw) solid var(--border); background: var(--bg0); }
+.project:hover, .project:focus-within { border-color: var(--accent-2); }
+.project-body { padding: .85rem; }
+.project h3 { color: var(--text); }
+.project p { color: var(--text-dim); }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .75rem 0 0;
+}
+.todo, .todo-link {
+  color: var(--yellow);
+  border: var(--bw) solid var(--border);
+  background: var(--panel-2);
+  padding: .1rem .45rem;
+  text-decoration: none;
+}
+.todo::before, .todo-link::before { content: ""; }
+
+/* ── Skills ────────────────────────────────────────────────────────────────── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+  border-top: var(--bw) solid var(--border);
+  padding-top: 1rem;
+}
+.skill-group h3 { color: var(--text-dim); margin-bottom: .4rem; }
+.skill-group h3::before { content: "· "; color: var(--pane-accent, var(--accent)); }
+
+/* ── Contact ───────────────────────────────────────────────────────────────── */
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  border-top: var(--bw) solid var(--border);
+}
+.contact-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .45rem .25rem;
+  border-bottom: var(--bw) solid var(--border);
+}
+.contact-list .k { color: var(--text-dim); }
+.contact-list .v { color: var(--text); }
+
+/* ── Bottom status bar ─────────────────────────────────────────────────────── */
+.statusbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  background: var(--bg0);
+  border-top: var(--bw-strong) solid var(--accent);
+}
+.statusbar .module { border-right: var(--bw) solid var(--border); }
+.statusbar .module.push-right { border-right: 0; border-left: var(--bw) solid var(--border); }
+
+/* ── Resume / CV ───────────────────────────────────────────────────────────── */
+.resume-page { background: var(--bg0); }
+.resume-shell {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: 1.25rem 1rem 3rem;
+}
+.back { margin: .5rem 0; }
+.pad { padding-top: .5rem; }
+.resume-header { border-bottom: var(--bw-strong) solid var(--accent); padding-bottom: .75rem; margin-bottom: 1.25rem; }
+.resume-contact {
+  list-style: none;
+  padding: 0;
+  margin: .5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.25rem;
+  color: var(--text-dim);
+}
+.resume-section { margin-top: 1.5rem; }
+.resume-entry { border-top: var(--bw) solid var(--border); padding-top: .75rem; margin-top: .75rem; }
+.resume-entry h3 { margin-bottom: .25rem; }
+.resume-entry-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+}
+.resume-org { margin: 0 0 .5rem; }
+.resume-entry ul { margin: .5rem 0; padding-left: 1.25rem; }
+.resume-entry li { margin: .25rem 0; }
+
+/* ── Placeholder tokens in this scaffold (grep-friendly) ───────────────────── */
+.todo { color: var(--yellow); }
+
+/* ── Small screens ─────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .kv { grid-template-columns: 1fr; }
+  .kv dt { border-bottom: 0; }
+  .contact-list li { flex-direction: column; gap: .15rem; }
+  .pane-bar { font-size: .8em; }
+  .module.push-right { margin-left: 0; }
+}
+
+/* Sliding tab window: on desktop the bar never wraps. The tab strip takes the
+   remaining width, shrinks, and slides; controls keep one stable row height. */
+@media (min-width: 761px) {
+  .topbar { flex-wrap: nowrap; }
+}
+
+/* Narrow desktop/tablet: drop the word labels to leave the tab window room.
+   The controls still expose their state (`scrolling`, theme name) and ARIA. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .module-control > .dim { display: none; }
+}
+
+/* ── Small screens: stacked sharp scrolling columns, no forced WM pane box ──── */
+@media (max-width: 760px) {
+  body { height: auto; min-height: 100dvh; overflow: visible; }
+
+  /* Sliding tab window takes its own full-width row on small screens. */
+  .tab-window { flex: 1 1 100%; }
+
+  .workspace-stage {
+    display: block;
+    overflow: visible;
+  }
+  .workspace-track {
+    display: block;
+    row-gap: 0;
+    transform: none !important;
+  }
+  .workspace-track > .shell { display: none; }
+  .workspace-track > .shell.is-current-workspace { display: flex; }
+  .workspace-track > .shell {
+    flex: 0 0 auto;
     width: 100%;
-    margin: auto;
-    overflow-wrap: break-word;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.4s ease, visibility 0.4s ease;
+    height: auto;
+  }
+
+  .shell {
+    flex-direction: column;
+    overflow-x: visible;
+    overflow-y: visible;
+    padding: var(--gap-out);
+    gap: var(--gap-in);
+  }
+  .pane {
+    flex-basis: auto;
+    flex-grow: 0;
+    flex-shrink: 1;
+    width: 100%;
+    height: auto;
+    min-height: 50dvh;
+  }
+  .pane.is-maximized { flex-basis: auto; }
+  .pane-body { overflow: visible; }
 }
 
-main.loaded {
-    opacity: 1;
-    visibility: visible;
+/* ── Monocle · one sharp full pane; columns preserved; h/l + 1-5 switch ────── */
+body[data-layout="monocle"] .shell {
+  overflow-x: hidden;
+  overflow-y: hidden;
+  scroll-padding-inline: 0;
+}
+body[data-layout="monocle"] .pane { display: none; }
+body[data-layout="monocle"] .pane.is-focused {
+  display: flex;
+  flex: 1 1 auto;
+  flex-basis: 100%;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+body[data-layout="monocle"] .pane.is-focused .pane-body { overflow-y: auto; }
+
+/* ── Discoverability · sharp `?` keyboard sheet + `Ctrl+K` command palette ─── */
+.sharp-dialog {
+  border: var(--bw-strong) solid var(--accent);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--text);
+  padding: 0;
+  width: min(760px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+}
+.sharp-dialog::backdrop { background: rgba(0, 0, 0, .45); } /* no blur */
+.sharp-dialog[open] {
+  animation: niri-window-open var(--niri-window-open-duration, 150ms)
+    var(--niri-window-open-curve, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+.dialog-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .45rem .75rem;
+  border-bottom: var(--bw) solid var(--border);
+  background: var(--panel-2);
+  color: var(--text-dim);
+  font-size: .85em;
+}
+.dialog-body { padding: 1rem; overflow: auto; max-height: calc(100dvh - 80px); }
+.dialog-body h2 { margin-top: 0; }
+.dialog-note { margin: .75rem 0 0; font-size: .85em; }
+
+.keys-table { width: 100%; border-collapse: collapse; border-top: var(--bw) solid var(--border); border-left: var(--bw) solid var(--border); }
+.keys-table th,
+.keys-table td { text-align: left; padding: .4rem .55rem; border-right: var(--bw) solid var(--border); border-bottom: var(--bw) solid var(--border); }
+.keys-table th { background: var(--panel-2); color: var(--text-dim); }
+.keys-table td:first-child { color: var(--accent); white-space: nowrap; }
+
+.command-palette { width: min(860px, calc(100vw - 24px)); }
+.command-input {
+  width: 100%;
+  border: var(--bw-strong) solid var(--border);
+  border-radius: 0;
+  background: var(--bg0);
+  color: var(--text);
+  padding: .55rem .7rem;
+  font: inherit;
+}
+.command-input:focus-visible { outline: var(--bw-strong) solid var(--accent-2); outline-offset: 1px; border-color: var(--accent); }
+.command-results { list-style: none; padding: 0; margin: .75rem 0 0; border-top: var(--bw) solid var(--border); border-left: var(--bw) solid var(--border); }
+.command-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: .75rem;
+  align-items: center;
+  padding: .45rem .55rem;
+  border-right: var(--bw) solid var(--border);
+  border-bottom: var(--bw) solid var(--border);
+  color: var(--text-dim);
+  cursor: pointer;
+}
+.command-row[aria-selected="true"] { background: var(--accent); color: var(--bg0); }
+.command-row[aria-selected="true"] .command-hint,
+.command-row[aria-selected="true"] .command-kind { color: var(--bg0); }
+.command-row-label { color: inherit; }
+.command-hint { color: var(--accent); white-space: nowrap; }
+.command-kind { color: var(--muted); white-space: nowrap; }
+.command-empty { padding: .5rem; color: var(--muted); border: var(--bw) solid var(--border); }
+
+/* Visually hidden live region + dialog labels; sharp, no circle, no blur */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
-/* staggered entrance */
-main.loaded .heading,
-main.loaded .copy > * {
-    animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* ── Higher contrast / forced colors · sharp system rendering ───────────────── */
+@media (prefers-contrast: more) {
+  [data-theme] {
+    --text-dim: var(--fg1);
+    --muted: var(--fg0);
+    --comment: var(--fg0);
+    --border: var(--fg1);
+    --accent-3: var(--fg0);
+  }
+  .pane { border-width: 3px; }
+  .pane-bar { border-bottom-width: 2px; }
+  .kv dt, .kv dd, .tags li, .project, .command-row { border-width: 2px; }
 }
 
-main.loaded .heading { animation-delay: 0.02s; }
-main.loaded .copy > *:nth-child(1) { animation-delay: 0.08s; }
-main.loaded .copy > *:nth-child(2) { animation-delay: 0.14s; }
-main.loaded .copy > *:nth-child(3) { animation-delay: 0.2s; }
-main.loaded .copy > *:nth-child(4) { animation-delay: 0.26s; }
+@media (forced-colors: active) {
+  html, body { background: Canvas; color: CanvasText; }
 
-@keyframes rise {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  .pane,
+  .project,
+  .sharp-dialog,
+  .command-input,
+  .sharp-button,
+  .sharp-select,
+  kbd,
+  .tags li,
+  .kv dt,
+  .kv dd {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+
+  .pane-bar,
+  .dialog-bar,
+  .kv dt,
+  .keys-table th,
+  .command-input { background: Canvas; color: CanvasText; }
+
+  .pane:hover,
+  .pane:focus-within,
+  .pane.is-focused,
+  .pane.is-focused:hover { border-color: Highlight; }
+  .pane:hover .pane-bar,
+  .pane:focus-within .pane-bar,
+  .pane.is-focused .pane-bar { border-color: Highlight; }
+  .project:hover,
+  .project:focus-within { border-color: Highlight; }
+
+  .module-accent,
+  .sharp-button[aria-pressed="true"],
+  .workspaces a[aria-current="true"],
+  .command-row[aria-selected="true"] { background: Highlight; color: HighlightText; }
+
+  .pane-id,
+  .pane h2::before,
+  .pane .tags li::before,
+  .pane .tags li::after,
+  .prompt-sym,
+  .kv dt { color: CanvasText; }
+  .pane.is-focused .pane-id,
+  .pane.is-focused h2::before { color: Highlight; }
+
+  a { color: LinkText; }
+  a:hover { background: Highlight; color: HighlightText; }
+  .pane a:hover { background: Highlight; color: HighlightText; }
+  a:hover .module { color: HighlightText; }
 }
 
-.heading h2 {
-    margin: 0;
-}
+/* ── Print (resume) ────────────────────────────────────────────────────────── */
 
+
+/* ── Reduced motion · keep layout, skip Niri motion ────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-    main.loaded .heading,
-    main.loaded .copy > * {
-        animation: none;
-    }
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-.print {
-    display: none;
-    margin-top: 32px;
-}
-
-#space {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: -1;
-}
-
-@media screen and (max-width: 532px) {
-    :root {
-        line-height: 1.45;
-        letter-spacing: -0.2px;
-    }
-    h2 {
-        font-size: 19px;
-    }
-}
-
+/* Print kept last for sharp print cascade. */
 @media print {
-    html {
-        background: #ffffff;
-    }
-    body {
-        min-height: 0;
-        padding: 0;
-        display: block;
-    }
-    #space {
-        display: none;
-    }
-    .print {
-        display: block;
-    }
-    main {
-        margin: 0;
-        max-width: none;
-        opacity: 1 !important;
-        visibility: visible !important;
-    }
+  .no-print, .topbar, .skip-link, .statusbar { display: none; }
+
+  html, body { background: #fff; color: #000; }
+  body { height: auto; min-height: 0; overflow: visible; display: block; }
+  .shell, .resume-shell { max-width: none; padding: 0; }
+  .shell { display: block; overflow: visible; }
+
+  .workspace-stage { display: block; overflow: visible; }
+  .workspace-track { display: block; transform: none !important; row-gap: 0; }
+  .workspace-track > .shell { display: none; }
+  .workspace-track > .shell.is-current-workspace { display: block; }
+
+  .pane {
+    display: block;
+    border-style: none;
+    background: #fff;
+    margin: 0;
+    height: auto;
+    flex-basis: auto;
+    animation: none;
+  }
+  .pane-bar { background: #fff; color: #000; border-color: #000; }
+  .pane-body { padding: .5rem; overflow: visible; }
+
+  h1, h2, h3 { color: #000; }
+  h2::before, h3::before, h3.subhead::before { content: ""; }
+  a { color: #000; text-decoration: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; }
+
+  .kv dt, .kv dd, .tags li, .todo-link { background: #fff; color: #000; border-color: #000; }
+  .tags li::before, .tags li::after { color: #000; }
+
+  .resume-section { break-inside: avoid-page; }
+  .resume-entry { break-inside: avoid-page; }
 }
